@@ -1,0 +1,479 @@
+:root {
+    /* Mengganti warna primary dari cokelat menjadi rose gold/soft gold */
+    --primary: #c9978b; /* Warna yang lebih lembut dan elegan */
+    --bg: #1c1c1c; /* Background hitam yang lebih gelap/elegan */
+    --soft-white: #f0f0f0;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    outline: none;
+    border: none;
+    text-decoration: none;
+}
+
+html{
+    scroll-behavior: smooth;
+    
+}
+body {
+    font-family: 'Poppins', sans-serif;
+    background-color: var(--bg);
+    color: var(--soft-white); /* Menggunakan soft-white untuk teks */
+}
+
+/* navbar */
+.navbar{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1.4rem 7%;
+    background-color: rgba(28, 28, 28, 0.9); /* Menggunakan warna bg dengan transparansi */
+    border-bottom: 1px solid var(--primary); /* Menggunakan primary color */
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 9999;
+}
+
+.navbar .navbar-logo{
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--soft-white);
+    font-style: italic;
+}
+
+.navbar .navbar-logo span{
+    color: var(--primary);
+}
+
+.navbar .navbar-nav a {
+    color: var(--soft-white);
+    display: inline-block;
+    font-size: 1.2rem;
+    margin: 0 1rem;
+}
+
+.navbar .navbar-nav a:hover{
+    color: var(--primary);
+}
+
+.navbar .navbar-nav a::after{
+    content: '';
+    display: block;
+    padding-bottom: 0.5rem;
+    border-bottom: 0.1rem solid var(--primary);
+    transform: scaleX(0);
+    transition: 0.2s linear;
+}
+
+.navbar .navbar-nav a:hover::after{
+    transform: scaleX(0.5);
+    
+}
+
+.navbar .navbar-extra a{
+    color: var(--soft-white);
+    margin: 0 0.5rem;
+}
+
+.navbar .navbar-extra a:hover{
+    color: var(--primary);
+}
+
+#hamburger-menu{
+    display: none;
+}
+
+/* Hero Section */
+
+.hero{
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    /* Ganti gambar background dengan gambar MUA yang elegan, misal 'mua_bg.jpg' */
+    background-image: url('../Gambar/mua_bg.jpg'); 
+    background-repeat: no-repeat;
+    background-size: cover;
+    background-position: center;
+    position: relative;
+}
+
+.hero::after{
+    content: '';
+    display: block;
+    position: absolute;
+    width: 100%;
+    /* Mengurangi tinggi gradien agar gambar lebih terlihat */
+    height: 50%; 
+    bottom: 0;
+    /* Gradien dari warna bg (hitam) ke transparan */
+    background: linear-gradient(0deg, var(--bg) 8%, rgba(225,225,225,0) 50%);
+}
+
+.hero .content{
+    padding: 1.4rem 7%;
+    max-width: 60rem;
+}
+
+.hero .content h1 {
+    font-size: 5.5em; /* Ukuran font sedikit diperbesar */
+    color: var(--soft-white);
+    text-shadow: 1px 1px 5px rgba(0,0,0,0.8); /* Shadow lebih gelap */
+    line-height: 1.1;
+    text-transform: uppercase;
+}
+
+.hero .content h1 span{
+    color: var(--primary);
+}
+
+.hero .content p{
+    font-size: 1.6rem;
+    margin-top: 1rem;
+    line-height: 1.4;
+    font-weight: 400; /* Font weight ditingkatkan agar lebih jelas */
+    text-shadow: 1px 1px 3px rgba(0,0,0,0.8);
+    color: var(--soft-white);
+}
+
+.hero .content .cta{
+    margin-top: 2rem;
+    display: inline-block;
+    padding: 1rem 3rem;
+    font-size: 1.4rem;
+    color: var(--bg); /* Warna teks disesuaikan agar kontras */
+    background-color: var(--primary);
+    border-radius: 0.5rem;
+    box-shadow: 1px 1px 5px rgba(0,0,0,0.5);
+    font-weight: 700;
+    transition: 0.3s;
+}
+
+.hero .content .cta:hover {
+    background-color: #d1b5a5; /* Sedikit lebih terang saat hover */
+}
+
+/* About section */
+.about, 
+.menu, /* Kelas menu tetap digunakan untuk Layanan */
+.contact{
+    padding: 8rem 7% 1.4rem;
+}
+
+.about h2, 
+.menu h2,
+.contact h2{
+    text-align: center;
+    font-size: 2.6rem;
+    margin-bottom: 3rem;
+}
+
+.about h2 span, 
+.menu h2 span,
+.contact h2 span{
+    color: var(--primary);
+}
+
+.about .row{
+    display: flex;
+}
+
+.about .row .about-img{
+    flex: 1 1 45rem;
+    /* Tambahkan border-radius untuk keindahan */
+    border-radius: 10px; 
+    overflow: hidden;
+}
+
+.about .row .about-img img{
+    width: 100%;
+    display: block;
+    object-fit: cover;
+}
+.about .row .content{
+    flex: 1 1 35rem;
+    padding: 0 3rem; /* Padding ditingkatkan */
+}
+
+.about .row .content h3{
+    font-size: 2rem; /* Ukuran font diperbesar */
+    margin-bottom: 1.5rem;
+    color: var(--primary);
+}
+
+.about .row .content p{
+    margin-bottom: 1rem;
+    font-size: 1.4rem;
+    font-weight: 300;
+    line-height: 1.8;
+    text-align: justify;
+}
+
+/* Services Section (Menggunakan kelas .menu) */
+.menu h2,
+.contact h2{
+    margin-bottom: 1rem;
+}
+.menu p,
+.contact p{
+    text-align: center;
+    max-width: 40rem;
+    margin: auto;
+    font-size: 1.2rem;
+    font-weight: 300;
+    line-height: 1.8;
+}
+
+.menu .row{
+    display: flex;
+    flex-wrap: wrap;
+    margin-top: 5rem;
+    justify-content: center;
+    gap: 2rem; /* Menambahkan jarak antar card */
+}
+
+.menu .row .menu-card{
+    text-align: center;
+    padding: 2rem;
+    /* Style card yang lebih elegan */
+    background-color: #2a2a2a; 
+    border-radius: 10px;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.3);
+    flex-basis: 22rem; /* Ukuran dasar card */
+}
+
+.menu .row .menu-card img{
+    /* Mengganti bentuk dari bulat menjadi kotak/rounded square */
+    border-radius: 10px; 
+    width: 100%;
+    height: 250px;
+    object-fit: cover;
+    margin-bottom: 1rem;
+}
+
+.menu .row .menu-card-title{
+    margin-top: 1rem auto 0.5rem;
+    font-size: 1.8rem;
+    color: var(--primary);
+}
+
+.menu .row .menu-card-price{
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--soft-white);
+    margin-top: 0.5rem;
+}
+
+/* Contact Section */
+.contact .row{
+    display: flex;
+    margin-top: 2rem;
+    background-color: #2a2a2a; /* Warna background form */
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.contact .row .map{
+    flex: 1 1 45rem;
+    width: 100%;
+    object-fit: cover;
+    min-height: 400px;
+}
+
+.contact .row form{
+    flex:  1 1 45rem;
+    padding: 5rem 2rem;
+    text-align: center;
+}
+
+.contact .row form .input-grup{
+    display: flex;
+    align-items: center;
+    margin-top: 2rem;
+    background-color: var(--bg);
+    border: 1px solid var(--primary); /* Border warna primary */
+    padding-left: 2rem;
+    border-radius: 5px;
+}
+
+.contact .row form .input-grup svg{
+    color: var(--primary);
+}
+
+.contact .row form .input-grup input{
+    width: 100%;
+    padding: 2rem;
+    font-size: 1.7rem;
+    background: none;
+    color: var(--soft-white);
+    border-radius: 5px;
+}
+
+.contact .row .btn{
+    margin-top: 3rem;
+    display: inline-block;
+    padding: 1rem 3rem;
+    font-size: 1.7rem;
+    color: var(--bg); /* Warna teks disesuaikan agar kontras */
+    background-color: var(--primary);
+    border-radius: 5px;
+    cursor: pointer;
+    font-weight: 700;
+    transition: 0.3s;
+}
+
+.contact .row .btn:hover {
+    background-color: #d1b5a5;
+}
+
+/* Footer */
+footer{
+    background-color: var(--primary);
+    text-align: center;
+    padding: 2rem 0 3rem; /* Padding footer ditingkatkan */
+    margin-top: 3rem;
+}
+
+footer .social{
+    padding: 1rem 0 ;
+}
+
+footer .social a{
+    color: var(--bg); /* Ikon sosial warna background */
+    margin: 1rem;
+    font-size: 1.5rem;
+    transition: 0.3s;
+}
+
+footer .social a:hover{
+    color: var(--soft-white);
+}
+
+footer .links{
+    margin-bottom: 1.4rem;
+}
+footer .links a{
+    color: var(--bg);
+    padding: 0.7rem 1rem;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+footer .links a:hover{
+    color: var(--soft-white);
+}
+
+footer .credit{
+    font-size: 1rem;
+}
+
+footer .credit a{
+    color: var(--bg);
+    font-weight: bold;
+}
+
+/* Media Queries */
+
+/* Laptop */
+@media (max-width: 1366px){
+    html {
+        font-size: 75%;
+    }
+}
+/* Tablet */
+@media (max-width: 768px){
+    html {
+        font-size: 62.5%;
+    }
+
+    #hamburger-menu{
+        display: inline-block;
+    }
+
+    .navbar .navbar-nav{
+        position: absolute;
+        top: 100%;
+        right: -100%;
+        background-color: var(--soft-white);
+        width: 30rem;
+        height: 100vh;
+        transition: 0.3s;
+    }
+
+    .navbar .navbar-nav.active{
+        right: 0;
+    }
+
+    .navbar .navbar-nav a{
+        color: var(--bg);
+        display: block;
+        margin: 1.5rem;
+        padding: 0.5rem;
+        font-size: 2rem;
+    }
+
+    .navbar .navbar-nav a::after{
+        transform-origin: 0 0;
+    }
+
+    .navbar .navbar-nav a:hover::after{
+        transform: scaleX(0.2);
+    }
+    .about .row{
+        flex-wrap: wrap;
+    }
+    .about .row .about-img img{
+        height: 24rem;
+        object-fit: cover;
+        object-position: center;
+        border-radius: 10px 10px 0 0;
+    }
+
+    .about .row .content{
+        padding: 1rem; /* Tambahkan sedikit padding */
+    }
+
+    .about .row .content h3{
+        margin-top: 1rem;
+        font-size: 2rem;
+    }
+
+    .about .row .content p{
+        font-size: 1.2rem;
+    }
+
+    .menu p{
+        font-size: 1.2rem;
+    }
+    
+    .menu .row .menu-card{
+        flex-basis: 45%; /* Menampilkan 2 card per baris */
+    }
+
+    .contact .row{
+        flex-wrap: wrap;
+    }
+
+    .contact .row .map{
+        height: 30rem;
+        border-radius: 10px 10px 0 0;
+    }
+
+    .contact .row form{
+        padding-top: 0;
+    }
+}
+
+/* Mobile Phone */
+@media (max-width: 450px){
+    html {
+        font-size: 50%; /* Ukuran font lebih kecil */
+    }
+    .menu .row .menu-card{
+        flex-basis: 90%; /* Menampilkan 1 card per baris */
+    }
+}
